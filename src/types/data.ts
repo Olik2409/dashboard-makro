@@ -10,7 +10,7 @@ export const REQUIRED_COLUMNS: readonly RequiredColumn[] = [
 export type DateGranularity = 'year' | 'month';
 export type DatasetGranularity = DateGranularity | 'mixed';
 export type CsvDelimiter = ',' | ';';
-export type SourceFileFormat = 'csv' | 'xls' | 'xlsx';
+export type SourceFileFormat = 'csv' | 'xls' | 'xlsx' | 'eurostat-api';
 
 export interface ParsedDate {
   raw: string;
@@ -27,6 +27,25 @@ export interface DataRecord {
   indicator: string;
   value: number | null;
   unit: string;
+  area?: string;
+}
+
+export interface RawMacroRecord {
+  data: string;
+  wskaznik: 'Inflacja HICP' | 'Stopa bezrobocia';
+  wartosc: number | null;
+  jednostka: '%';
+  obszar: 'Polska' | 'Strefa euro';
+}
+
+export interface EurostatSourceInfo {
+  inflationDatasetCode: string;
+  unemploymentDatasetCode: string;
+  inflationLabel: string;
+  unemploymentLabel: string;
+  inflationUpdated: string | null;
+  unemploymentUpdated: string | null;
+  fetchedAtIso: string;
 }
 
 export interface ImportWarning {
@@ -41,12 +60,14 @@ export interface ImportSourceMeta {
   delimiter?: CsvDelimiter;
   encoding?: string;
   isSample?: boolean;
+  eurostat?: EurostatSourceInfo;
 }
 
 export interface ImportedDataset {
   source: ImportSourceMeta;
   records: DataRecord[];
   indicators: string[];
+  areas: string[];
   years: number[];
   granularity: DatasetGranularity;
   warnings: ImportWarning[];
@@ -75,6 +96,12 @@ export interface ImportError {
 export type ImportResult =
   | { ok: true; dataset: ImportedDataset }
   | { ok: false; error: ImportError };
+
+export interface ApiErrorInfo {
+  title: string;
+  message: string;
+  details?: string;
+}
 
 export interface YearRange {
   fromYear: number;

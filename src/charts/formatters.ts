@@ -2,6 +2,16 @@ const fullNumberFormatter = new Intl.NumberFormat('pl-PL', {
   maximumFractionDigits: 4,
 });
 
+const oneDecimalFormatter = new Intl.NumberFormat('pl-PL', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+const twoDecimalFormatter = new Intl.NumberFormat('pl-PL', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 const compactAxisFormatter = new Intl.NumberFormat('pl-PL', {
   notation: 'compact',
   maximumFractionDigits: 1,
@@ -13,6 +23,25 @@ const standardAxisFormatter = new Intl.NumberFormat('pl-PL', {
 
 export function formatNumericValue(value: number): string {
   return fullNumberFormatter.format(value);
+}
+
+export function formatOneDecimal(value: number): string {
+  return oneDecimalFormatter.format(value);
+}
+
+export function formatTwoDecimals(value: number): string {
+  return twoDecimalFormatter.format(value);
+}
+
+export function formatSignedPP(value: number | null): string {
+  if (value === null) {
+    return 'Brak danych r/r';
+  }
+  if (Math.abs(value) < 0.005) {
+    return '0,0 pp';
+  }
+  const absFormatted = oneDecimalFormatter.format(Math.abs(value));
+  return value > 0 ? `+${absFormatted} pp` : `−${absFormatted} pp`;
 }
 
 export function formatValueWithUnit(value: number | null, unit: string): string {
@@ -58,4 +87,23 @@ export function pluralizePolish(
 
 export function formatYearSpan(fromYear: number, toYear: number): string {
   return fromYear === toYear ? String(fromYear) : `${fromYear}–${toYear}`;
+}
+
+/**
+ * Formats Eurostat JSON-stat `updated` timestamp (e.g. "2026-12-01T11:00:00+0100")
+ * into readable Polish date/time without fragile Date timezone shifts when possible.
+ */
+export function formatEurostatUpdated(raw: string | null): string {
+  if (!raw) {
+    return 'brak daty';
+  }
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(raw.trim());
+  if (isoMatch) {
+    const [, year, month, day, hour, minute] = isoMatch;
+    if (hour && minute) {
+      return `${day}.${month}.${year}, ${hour}:${minute}`;
+    }
+    return `${day}.${month}.${year}`;
+  }
+  return raw;
 }

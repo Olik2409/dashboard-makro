@@ -101,6 +101,7 @@ export function normalizeTabularRows(
   const headerRow = rows[0];
   const detectedColumns: string[] = [];
   const columnIndex: Partial<Record<RequiredColumn, number>> = {};
+  let areaIdx: number | undefined;
 
   headerRow.cells.forEach((cell, index) => {
     const label = cellToTrimmedText(cell);
@@ -110,6 +111,8 @@ export function normalizeTabularRows(
     const canonical = normalizeHeaderName(label);
     if (canonical && columnIndex[canonical] === undefined) {
       columnIndex[canonical] = index;
+    } else if (label.trim().toLowerCase() === 'obszar' && areaIdx === undefined) {
+      areaIdx = index;
     }
   });
 
@@ -141,6 +144,8 @@ export function normalizeTabularRows(
   const warnings: ImportWarning[] = [];
   const indicatorOrder: string[] = [];
   const seenIndicators = new Set<string>();
+  const areaOrder: string[] = [];
+  const seenAreas = new Set<string>();
   const yearSet = new Set<number>();
   let missingValueCount = 0;
 
@@ -149,9 +154,11 @@ export function normalizeTabularRows(
     const indicatorCell = row.cells[indicatorIdx];
     const valueCell = row.cells[valueIdx];
     const unitCell = row.cells[unitIdx];
+    const areaCell = areaIdx !== undefined ? row.cells[areaIdx] : undefined;
 
     const indicator = cellToTrimmedText(indicatorCell);
     const unit = cellToTrimmedText(unitCell);
+    const area = areaIdx !== undefined ? cellToTrimmedText(areaCell) : '';
     const parsedDate = parseDateCell(dateCell);
     const parsedValue = parseValueCell(valueCell);
 
@@ -198,6 +205,11 @@ export function normalizeTabularRows(
       indicatorOrder.push(indicator);
     }
 
+    if (area !== '' && !seenAreas.has(area)) {
+      seenAreas.add(area);
+      areaOrder.push(area);
+    }
+
     yearSet.add(parsedDate.parsed.year);
 
     records.push({
@@ -206,6 +218,7 @@ export function normalizeTabularRows(
       indicator,
       value: parsedValue.value,
       unit,
+      ...(area !== '' ? { area } : {}),
     });
   }
 
@@ -234,6 +247,7 @@ export function normalizeTabularRows(
       source,
       records,
       indicators: indicatorOrder,
+      areas: areaOrder,
       years,
       granularity: resolveGranularity(records),
       warnings,
