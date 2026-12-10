@@ -1,0 +1,6 @@
+{
+  "name": "Szeregi",
+  "description": "Statyczna aplikacja do odczytu lokalnych plików CSV, XLS i XLSX oraz rysowania dwóch wykresów liniowych ze wspólnym filtrem lat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
