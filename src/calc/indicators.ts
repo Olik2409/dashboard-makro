@@ -360,21 +360,21 @@ export function buildPhillipsInterpretation(
     } else if (pearson.strength === 'moderate') {
       headline = `W latach ${rangeText} widać umiarkowaną ujemną zależność`;
       phillipsMeaning =
-        'Kierunek zależności jest zgodny z klasyczną krzywą Phillipsa (niższe bezrobocie współwystępuje z wyższą inflacją), choć inne czynniki — np. szoki podażowe i polityka pieniężna — również silnie wpływają na ceny.';
+        'Kierunek zależności jest zgodny z klasyczną krzywą Phillipsa (niższe bezrobocie współwystępuje z wyższą inflacją), choć inne czynniki, np. szoki podażowe i polityka pieniężna, również silnie wpływają na ceny.';
     } else {
       headline = `W latach ${rangeText} zależność jest ujemna, ale ${strengthLabel}`;
       phillipsMeaning =
-        'Znak korelacji jest zgodny z klasyczną krzywą Phillipsa, jednak jej siła jest niewielka — sam poziom bezrobocia słabo wyjaśnia wahania inflacji w tym okresie.';
+        'Znak korelacji jest zgodny z klasyczną krzywą Phillipsa, jednak jej siła jest niewielka, sam poziom bezrobocia słabo wyjaśnia wahania inflacji w tym okresie.';
     }
   } else if (pearson.sign === 'positive') {
     if (pearson.strength === 'strong' || pearson.strength === 'very_strong') {
       headline = `W latach ${rangeText} klasyczna krzywa Phillipsa nie działa`;
       phillipsMeaning =
-        'Zależność ma znak dodatni zamiast ujemnego — wyższej inflacji towarzyszyło wyższe bezrobocie (lub oba wskaźniki spadały razem), co jest typowe m.in. dla okresów szoków podażowych lub dezinflacji przy niskim bezrobociu.';
+        'Zależność ma znak dodatni zamiast ujemnego, wyższej inflacji towarzyszyło wyższe bezrobocie (lub oba wskaźniki spadały razem), co jest typowe m.in. dla okresów szoków podażowych lub dezinflacji przy niskim bezrobociu.';
     } else if (pearson.strength === 'moderate') {
       headline = `W latach ${rangeText} przeważa umiarkowana zależność dodatnia`;
       phillipsMeaning =
-        'W wybranym okresie nie widać klasycznej ujemnej relacji krzywej Phillipsa — inflacja i bezrobocie częściej poruszały się w tym samym kierunku.';
+        'W wybranym okresie nie widać klasycznej ujemnej relacji krzywej Phillipsa, inflacja i bezrobocie częściej poruszały się w tym samym kierunku.';
     } else {
       headline = `W latach ${rangeText} brak wyraźnej krzywej Phillipsa`;
       phillipsMeaning =
@@ -383,10 +383,10 @@ export function buildPhillipsInterpretation(
   } else {
     headline = `W latach ${rangeText} brak liniowej zależności między bezrobociem a inflacją`;
     phillipsMeaning =
-      'Współczynnik korelacji jest bliski zeru — zmiany stopy bezrobocia nie przekładały się w prosty sposób liniowy na zmiany inflacji HICP.';
+      'Współczynnik korelacji jest bliski zeru, zmiany stopy bezrobocia nie przekładały się w prosty sposób liniowy na zmiany inflacji HICP.';
   }
 
-  const summary = `W okresie ${rangeText} (n = ${pearson.n} mies.) korelacja Pearsona między stopą bezrobocia a inflacją HICP w Polsce wynosi r = ${rFormatted} — jest to zależność ${signLabel} i ${strengthLabel}. ${phillipsMeaning}`;
+  const summary = `W okresie ${rangeText} (n = ${pearson.n} mies.) korelacja Pearsona między stopą bezrobocia a inflacją HICP w Polsce wynosi r = ${rFormatted}, jest to zależność ${signLabel} i ${strengthLabel}. ${phillipsMeaning}`;
 
   const notes: string[] = [];
   if (

@@ -70,7 +70,7 @@ export function MacroKpiCards({
       aria-label="Kluczowe wskaźniki dla Polski"
       className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
     >
-      {/* 1. Inflacja HICP — Polska */}
+      {/* 1. Inflacja HICP, Polska */}
       <div className="rounded-lg border border-[#E2E6EC] bg-white p-5">
         <div className="flex items-baseline justify-between gap-2 text-xs text-[#64748B]">
           <span className="font-medium text-[#374151]">Inflacja HICP · Polska</span>
@@ -81,7 +81,7 @@ export function MacroKpiCards({
 
         <div className="mt-3 font-mono text-3xl font-medium tracking-tight tabular-nums text-[#111827]">
           {inflationKpi.latestValue === null
-            ? '—'
+            ? '-'
             : `${formatOneDecimal(inflationKpi.latestValue)}%`}
         </div>
 
@@ -102,7 +102,7 @@ export function MacroKpiCards({
         </div>
       </div>
 
-      {/* 2. Stopa bezrobocia — Polska */}
+      {/* 2. Stopa bezrobocia, Polska */}
       <div className="rounded-lg border border-[#E2E6EC] bg-white p-5">
         <div className="flex items-baseline justify-between gap-2 text-xs text-[#64748B]">
           <span className="font-medium text-[#374151]">Bezrobocie · Polska</span>
@@ -113,7 +113,7 @@ export function MacroKpiCards({
 
         <div className="mt-3 font-mono text-3xl font-medium tracking-tight tabular-nums text-[#111827]">
           {unemploymentKpi.latestValue === null
-            ? '—'
+            ? '-'
             : `${formatOneDecimal(unemploymentKpi.latestValue)}%`}
         </div>
 
@@ -134,7 +134,7 @@ export function MacroKpiCards({
         </div>
       </div>
 
-      {/* 3. Wskaźnik nędzy — Polska */}
+      {/* 3. Wskaźnik nędzy, Polska */}
       <div className="rounded-lg border border-[#E2E6EC] bg-white p-5">
         <div className="flex items-baseline justify-between gap-2 text-xs text-[#64748B]">
           <span className="font-medium text-[#374151]">Wskaźnik nędzy · Polska</span>
@@ -143,7 +143,7 @@ export function MacroKpiCards({
 
         <div className="mt-3 font-mono text-3xl font-medium tracking-tight tabular-nums text-[#111827]">
           {miseryKpi.miseryIndex === null
-            ? '—'
+            ? '-'
             : `${formatOneDecimal(miseryKpi.miseryIndex)} pkt`}
         </div>
 
@@ -164,7 +164,7 @@ export function MacroKpiCards({
         </div>
       </div>
 
-      {/* 4. Korelacja Pearsona r — Polska */}
+      {/* 4. Korelacja Pearsona r, Polska */}
       <div className="rounded-lg border border-[#E2E6EC] bg-white p-5">
         <div className="flex items-baseline justify-between gap-2 text-xs text-[#64748B]">
           <span className="font-medium text-[#374151]">Korelacja Pearsona (r)</span>
@@ -172,7 +172,7 @@ export function MacroKpiCards({
         </div>
 
         <div className="mt-3 font-mono text-3xl font-medium tracking-tight tabular-nums text-[#111827]">
-          {pearson.r === null ? '—' : formatTwoDecimals(pearson.r)}
+          {pearson.r === null ? '-' : formatTwoDecimals(pearson.r)}
         </div>
 
         <div className="mt-2.5 text-xs font-medium text-[#374151]">

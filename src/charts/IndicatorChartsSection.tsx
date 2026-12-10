@@ -35,7 +35,7 @@ export function IndicatorChartsSection({
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#64748B]" aria-hidden="true" />
           <span>
             W pliku znaleziono 1 wskaźnik ({dataset.indicators[0]}). Aplikacja wyświetla do dwóch
-            osobnych wykresów liniowych — po dodaniu drugiego wskaźnika w kolumnie{' '}
+            osobnych wykresów liniowych, po dodaniu drugiego wskaźnika w kolumnie{' '}
             <span className="font-mono text-[13px] text-[#111827]">wskaznik</span> pojawi się drugi
             wykres.
           </span>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test dostępu do API Eurostatu z GitHub Pages</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;color:#111827;line-height:1.5}
+  h1{font-size:22px} code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:13px;word-break:break-all}
+  .row{border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;margin:12px 0}
+  .ok{color:#047857;font-weight:600}.err{color:#b91c1c;font-weight:600}.wait{color:#6b7280}
+  button{padding:8px 14px;border-radius:6px;border:1px solid #1e40af;background:#1e40af;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Test dostępu do API z przeglądarki</h1>
+<p>Strona testowa z Zadania 2. Sprawdza, czy przeglądarka może pobrać dane z publicznego API Eurostatu bez prywatnego klucza, z domeny GitHub Pages (wymaga nagłówka CORS).</p>
+<button id="run">Uruchom test ponownie</button>
+<div id="out"></div>
+<p><a href="./">Wróć do dashboardu</a></p>
+<script>
+const BASE='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
+const TESTY=[
+  {nazwa:'Inflacja HICP r/r (prc_hicp_minr), Polska, 2023-02', url:BASE+'prc_hicp_minr?format=JSON&lang=EN&unit=RCH_A&coicop18=TOTAL&geo=PL&sinceTimePeriod=2023-02&untilTimePeriod=2023-02', oczekiwana:17.2},
+  {nazwa:'Stopa bezrobocia (une_rt_m), Polska, 2023-02', url:BASE+'une_rt_m?format=JSON&lang=EN&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT&geo=PL&sinceTimePeriod=2023-02&untilTimePeriod=2023-02', oczekiwana:2.7},
+];
+async function uruchom(){
+  const out=document.getElementById('out'); out.innerHTML='';
+  for(const t of TESTY){
+    const div=document.createElement('div'); div.className='row';
+    div.innerHTML='<strong>'+t.nazwa+'</strong><br><code>'+t.url+'</code><br><span class="wait">Pobieranie...</span>';
+    out.appendChild(div);
+    const status=div.querySelector('span');
+    try{
+      const start=performance.now();
+      const r=await fetch(t.url);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const d=await r.json();
+      const v=Object.values(d.value)[0];
+      const ms=Math.round(performance.now()-start);
+      const zgodna=v===t.oczekiwana;
+      status.className=zgodna?'ok':'err';
+      status.textContent='HTTP '+r.status+', '+ms+' ms, wartość: '+v+' %, w arkuszu: '+t.oczekiwana+' % ('+(zgodna?'zgodne':'RÓŻNICA: sprawdź jednostkę, definicję i datę aktualizacji')+'), aktualizacja zbioru: '+d.updated;
+    }catch(e){ status.className='err'; status.textContent='Błąd: '+e.message; }
+  }
+}
+document.getElementById('run').addEventListener('click',uruchom); uruchom();
+</script>
+</body>
+</html>

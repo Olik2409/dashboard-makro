@@ -230,7 +230,7 @@ export function IndicatorLineChart({
         ) : summary.validPoints === 0 ? (
           <div className="flex h-full items-center justify-center rounded-md border border-dashed border-[#CBD5E1] bg-[#F9FAFB] px-6 text-center text-sm text-[#4B5563]">
             W wybranym zakresie lat ({rangeText}) wszystkie wiersze ({points.length}) mają pustą
-            wartość — brak danych do narysowania.
+            wartość, brak danych do narysowania.
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">

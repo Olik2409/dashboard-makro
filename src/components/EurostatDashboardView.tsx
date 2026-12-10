@@ -75,11 +75,11 @@ export function EurostatDashboardView({
         yearRange={yearRange}
       />
 
-      {/* (2) Inflacja HICP — Polska i strefa euro */}
+      {/* (2) Inflacja HICP, Polska i strefa euro */}
       <DualAreaLineChart
         id="chart-inflation-title"
         title="Inflacja HICP (rok do roku)"
-        subtitle="Miesięczna dynamika cen konsumpcyjnych HICP (ogółem, RCH_A) w % — Polska i strefa euro"
+        subtitle="Miesięczna dynamika cen konsumpcyjnych HICP (ogółem, RCH_A) w %, Polska i strefa euro"
         data={computed.inflationSeries}
         unitLabel="%"
         yAxisLabel="Inflacja HICP (%, r/r)"
@@ -87,11 +87,11 @@ export function EurostatDashboardView({
         sourceLabel={`Źródło: Eurostat (${meta.inflationDatasetCode}), aktualizacja: ${inflationUpdatedLabel}`}
       />
 
-      {/* (3) Stopa bezrobocia — Polska i strefa euro */}
+      {/* (3) Stopa bezrobocia, Polska i strefa euro */}
       <DualAreaLineChart
         id="chart-unemployment-title"
         title="Stopa bezrobocia (wyrównana sezonowo)"
-        subtitle="Udział bezrobotnych w ludności aktywnej zawodowo (ogółem, SA, PC_ACT) w % — Polska i strefa euro"
+        subtitle="Udział bezrobotnych w ludności aktywnej zawodowo (ogółem, SA, PC_ACT) w %, Polska i strefa euro"
         data={computed.unemploymentSeries}
         unitLabel="%"
         yAxisLabel="Stopa bezrobocia (%)"
@@ -107,11 +107,11 @@ export function EurostatDashboardView({
         sourceLabel={`Źródło: Eurostat (${meta.inflationDatasetCode}, ${meta.unemploymentDatasetCode})`}
       />
 
-      {/* (5) Wskaźnik nędzy (Misery Index) — Polska i strefa euro */}
+      {/* (5) Wskaźnik nędzy (Misery Index), Polska i strefa euro */}
       <DualAreaLineChart
         id="chart-misery-title"
         title="Wskaźnik nędzy (Misery Index)"
-        subtitle="Suma inflacji HICP (r/r, %) oraz wyrównanej sezonowo stopy bezrobocia (%) — Polska i strefa euro"
+        subtitle="Suma inflacji HICP (r/r, %) oraz wyrównanej sezonowo stopy bezrobocia (%), Polska i strefa euro"
         data={computed.miserySeries}
         unitLabel="pkt"
         yAxisLabel="Wskaźnik nędzy (pkt, suma %)"
@@ -132,7 +132,7 @@ export function EurostatDashboardView({
         <dl className="mt-2.5 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
           <div>
             <dt className="font-medium text-[#374151]">
-              Inflacja HICP — zbiór{' '}
+              Inflacja HICP, zbiór{' '}
               <span className="font-mono text-[#111827]">{meta.inflationDatasetCode}</span>
             </dt>
             <dd className="mt-0.5 tabular-nums text-[#64748B]">
@@ -143,7 +143,7 @@ export function EurostatDashboardView({
           </div>
           <div>
             <dt className="font-medium text-[#374151]">
-              Stopa bezrobocia — zbiór{' '}
+              Stopa bezrobocia, zbiór{' '}
               <span className="font-mono text-[#111827]">{meta.unemploymentDatasetCode}</span>
             </dt>
             <dd className="mt-0.5 tabular-nums text-[#64748B]">

@@ -259,7 +259,7 @@ export function App() {
             onClick={handleReturnToEurostat}
             className="font-display text-lg font-bold tracking-tight text-[#111827] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E40AF] whitespace-nowrap shrink-0"
           >
-            Szeregi
+            Krzywa Phillipsa · PL
           </button>
 
           {showNavTabs ? (

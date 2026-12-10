@@ -176,12 +176,17 @@ export function computeYAxisDomain(
     return [Number((minValue - pad).toPrecision(6)), Number((maxValue + pad).toPrecision(6))];
   }
 
+  // "Ladna" skala: 5 znacznikow (4 rowne odstepy) o kroku 1, 2, 2.5 lub 5 razy potega 10,
+  // dzieki czemu os pokazuje np. 0, 5, 10, 15, 20 zamiast 0,97; 6,97; 12,97.
+  const INTERVALS = 4;
   const span = maxValue - minValue;
-  const pad = span * 0.1;
-  const rawMin = minValue - pad;
-  const rawMax = maxValue + pad;
-
-  // Keep domain grounded at 0 when positive data is already close to zero
-  const domainMin = minValue >= 0 && rawMin < 0 ? 0 : rawMin;
-  return [domainMin, rawMax];
+  const magnitude = Math.pow(10, Math.floor(Math.log10(span / INTERVALS)));
+  for (const multiplier of [1, 2, 2.5, 5, 10, 20, 25, 50]) {
+    const step = multiplier * magnitude;
+    const niceMin = Math.floor(minValue / step) * step;
+    if (niceMin + INTERVALS * step >= maxValue) {
+      return [Number(niceMin.toPrecision(10)), Number((niceMin + INTERVALS * step).toPrecision(10))];
+    }
+  }
+  return [minValue, maxValue];
 }

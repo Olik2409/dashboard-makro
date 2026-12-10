@@ -1,6 +1,5 @@
 {
-  "name": "Szeregi",
-  "description": "Statyczna aplikacja do odczytu lokalnych plików CSV, XLS i XLSX oraz rysowania dwóch wykresów liniowych ze wspólnym filtrem lat.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "Dashboard makro: krzywa Phillipsa w Polsce",
+  "description": "Publiczny dashboard: inflacja HICP i stopa bezrobocia w Polsce na tle strefy euro (API Eurostat), z obliczeniami po stronie klienta.",
+  "requestFramePermissions": []
 }

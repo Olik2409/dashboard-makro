@@ -176,7 +176,7 @@ export function normalizeTabularRows(
       const shown = parsedDate.rawText || '(puste)';
       warnings.push({
         rowNumber: row.rowNumber,
-        message: `Pominięto wiersz — nierozpoznana data „${shown}”. Oczekiwany format to rok (np. 2023) lub rok i miesiąc (np. 2004-01).`,
+        message: `Pominięto wiersz, nierozpoznana data „${shown}”. Oczekiwany format to rok (np. 2023) lub rok i miesiąc (np. 2004-01).`,
       });
       continue;
     }
@@ -184,7 +184,7 @@ export function normalizeTabularRows(
     if (indicator === '') {
       warnings.push({
         rowNumber: row.rowNumber,
-        message: `Pominięto wiersz — pusta nazwa w kolumnie wskaznik dla daty ${parsedDate.parsed.label}.`,
+        message: `Pominięto wiersz, pusta nazwa w kolumnie wskaznik dla daty ${parsedDate.parsed.label}.`,
       });
       continue;
     }
@@ -192,7 +192,7 @@ export function normalizeTabularRows(
     if (parsedValue.invalid) {
       warnings.push({
         rowNumber: row.rowNumber,
-        message: `Nieprawidłowa liczba „${parsedValue.rawText}” dla wskaźnika „${indicator}” (${parsedDate.parsed.label}) — potraktowano jako brak danych.`,
+        message: `Nieprawidłowa liczba „${parsedValue.rawText}” dla wskaźnika „${indicator}” (${parsedDate.parsed.label}), potraktowano jako brak danych.`,
       });
     }
 

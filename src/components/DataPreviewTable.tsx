@@ -187,7 +187,7 @@ export function DataPreviewTable({
                   </td>
                   {hasAreas && (
                     <td className="py-2.5 pr-6 text-[#374151] whitespace-nowrap">
-                      {record.area || '—'}
+                      {record.area || '-'}
                     </td>
                   )}
                   <td className="py-2.5 pr-6 text-[#1F2937]">{record.indicator}</td>
@@ -199,7 +199,7 @@ export function DataPreviewTable({
                     )}
                   </td>
                   <td className="py-2.5 pl-2 pr-5 text-right font-mono text-[13px] text-[#4B5563] whitespace-nowrap sm:pr-6">
-                    {record.unit || '—'}
+                    {record.unit || '-'}
                   </td>
                 </tr>
               ))}
