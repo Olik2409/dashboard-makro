@@ -6,7 +6,7 @@ Projekt zaliczeniowy z przedmiotu Computer Science (Akademia Leona Koźmińskieg
 
 - **Działająca strona:** https://olik2409.github.io/dashboard-makro/
 - **Strona testowa dostępu do API:** https://olik2409.github.io/dashboard-makro/test-api.html
-- **Autorzy:** Oliwier Kochanowicz (54819), Emilia Skowrońska (54831), Roksana Skowrońska
+- **Autorzy:** Oliwier Kochanowicz (54819), Emilia Skowrońska (54830), Roksana Skowrońska (54831)
 
 ## Pytanie badawcze
 
