@@ -101,6 +101,10 @@ export function App() {
     const controller = new AbortController();
     abortRef.current = controller;
 
+    // Kazde pobranie zaczyna od czystego stanu: widac szkielet ladowania, a przy bledzie
+    // sam komunikat z przyciskiem ponowienia (bez nieaktualnych wykresow pod spodem).
+    setEurostatDataset(null);
+    setEurostatMeta(null);
     setIsApiLoading(true);
     setApiError(null);
 
