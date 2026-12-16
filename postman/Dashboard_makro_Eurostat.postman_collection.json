@@ -3,7 +3,7 @@
     "_postman_id": "82adc524-5a05-4d86-a12c-b10df4c71414",
     "name": "Dashboard makro: Eurostat (inflacja i bezrobocie)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Kolekcja do projektu zaliczeniowego z Computer Science (ALK), wariant 1: Dashboard makroekonomiczny.\n\n**Pytanie badawcze:** czy krzywa Phillipsa działa w Polsce? Inflacja i bezrobocie 2004-2026 na tle strefy euro.\n\n**API:** Eurostat Statistics API (publiczne, bez klucza, z nagłówkiem CORS `Access-Control-Allow-Origin: *`).\nDokumentacja: https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics\n\n**Jak uruchomić:** Import > wskaż ten plik > kliknij kolekcję > Run. Wszystkie testy powinny być zielone.\n\n**Zawartość:** żądania 1 i 2 to źródła danych dashboardu. Żądania 3 i 4 porównują wspólną obserwację z arkusza i z API. Żądanie 5 dokumentuje zachowanie API przy błędnym zapytaniu."
+    "description": "Kolekcja do projektu zaliczeniowego z Computer Science (ALK), wariant 1: Dashboard makroekonomiczny.\n\n**Autorzy:** Oliwier Kochanowicz (54819), Emilia Skowrońska (54831), Roksana Skowrońska.\n\n**Dashboard:** https://olik2409.github.io/dashboard-makro/\n\n**Pytanie badawcze:** czy krzywa Phillipsa działa w Polsce? Inflacja i bezrobocie 2004-2026 na tle strefy euro.\n\n**API:** Eurostat Statistics API (publiczne, bez klucza, z nagłówkiem CORS `Access-Control-Allow-Origin: *`).\nDokumentacja: https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics\n\n**Jak uruchomić:** Import > wskaż ten plik > kliknij kolekcję > Run. Wszystkie testy powinny być zielone.\n\n**Zawartość:** żądania 1 i 2 to źródła danych dashboardu. Żądania 3 i 4 porównują wspólną obserwację z arkusza i z API. Każde żądanie ma zapisaną przykładową odpowiedź. Żądanie 5 dokumentuje zachowanie API przy błędnym zapytaniu."
   },
   "item": [
     {
@@ -548,7 +548,90 @@
           }
         }
       ],
-      "response": []
+      "response": [
+        {
+          "name": "Przykładowa odpowiedź 200 (PL, 2023-02)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&unit=RCH_A&coicop18=TOTAL&geo=PL&sinceTimePeriod=2023-02&untilTimePeriod=2023-02",
+              "protocol": "https",
+              "host": [
+                "ec",
+                "europa",
+                "eu"
+              ],
+              "path": [
+                "eurostat",
+                "api",
+                "dissemination",
+                "statistics",
+                "1.0",
+                "data",
+                "prc_hicp_minr"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "JSON",
+                  "description": "Format odpowiedzi. JSON oznacza JSON-stat 2.0."
+                },
+                {
+                  "key": "lang",
+                  "value": "EN",
+                  "description": "Język etykiet (EN)."
+                },
+                {
+                  "key": "unit",
+                  "value": "RCH_A",
+                  "description": "RCH_A = roczna stopa zmian (ten sam miesiąc poprzedniego roku), w %."
+                },
+                {
+                  "key": "coicop18",
+                  "value": "TOTAL",
+                  "description": "TOTAL = cały koszyk konsumpcyjny (klasyfikacja ECOICOP wer. 2)."
+                },
+                {
+                  "key": "geo",
+                  "value": "PL",
+                  "description": "Kod obszaru: PL = Polska, EA21 = strefa euro (21 państw, od 2026). Parametr można powtarzać."
+                },
+                {
+                  "key": "sinceTimePeriod",
+                  "value": "2023-02",
+                  "description": "Pierwszy okres w formacie RRRR-MM."
+                },
+                {
+                  "key": "untilTimePeriod",
+                  "value": "2023-02",
+                  "description": "Ostatni okres w formacie RRRR-MM."
+                }
+              ]
+            },
+            "description": "Kontrola zgodności arkusza `dane/dane_polska.csv` z API. W arkuszu wiersz `2023-02,Inflacja HICP,17.2,%`. Żądanie pobiera tę samą obserwację (ten sam kraj, okres, jednostka) i test porównuje wartości.\n\nJeżeli test nie przechodzi, sprawdź kolejno: jednostkę (`unit`), definicję wskaźnika (`coicop18`) i datę aktualizacji zbioru (pole `updated`), bo Eurostat rewiduje dane."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "body": "{\n \"version\": \"2.0\",\n \"class\": \"dataset\",\n \"label\": \"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data\",\n \"source\": \"ESTAT\",\n \"updated\": \"2026-12-01T11:00:00+0100\",\n \"value\": {\n  \"0\": 17.2\n },\n \"id\": [\n  \"freq\",\n  \"unit\",\n  \"coicop18\",\n  \"geo\",\n  \"time\"\n ],\n \"size\": [\n  1,\n  1,\n  1,\n  1,\n  1\n ],\n \"dimension\": {\n  \"freq\": {\n   \"label\": \"Time frequency\",\n   \"category\": {\n    \"index\": {\n     \"M\": 0\n    },\n    \"label\": {\n     \"M\": \"Monthly\"\n    }\n   }\n  },\n  \"unit\": {\n   \"label\": \"Unit of measure\",\n   \"category\": {\n    \"index\": {\n     \"RCH_A\": 0\n    },\n    \"label\": {\n     \"RCH_A\": \"Annual rate of change\"\n    }\n   }\n  },\n  \"coicop18\": {\n   \"label\": \"Classification of individual consumption by purpose (COICOP) - 2018\",\n   \"category\": {\n    \"index\": {\n     \"TOTAL\": 0\n    },\n    \"label\": {\n     \"TOTAL\": \"Total\"\n    }\n   }\n  },\n  \"geo\": {\n   \"label\": \"Geopolitical entity (reporting)\",\n   \"category\": {\n    \"index\": {\n     \"PL\": 0\n    },\n    \"label\": {\n     \"PL\": \"Poland\"\n    }\n   }\n  },\n  \"time\": {\n   \"label\": \"Time\",\n   \"category\": {\n    \"index\": {\n     \"2023-02\": 0\n    },\n    \"label\": {\n     \"2023-02\": \"2023-02\"\n    }\n   }\n  }\n }\n}"
+        }
+      ]
     },
     {
       "name": "4. Porównanie z arkuszem: bezrobocie PL, luty 2023",
@@ -654,7 +737,100 @@
           }
         }
       ],
-      "response": []
+      "response": [
+        {
+          "name": "Przykładowa odpowiedź 200 (PL, 2023-02)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?format=JSON&lang=EN&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT&geo=PL&sinceTimePeriod=2023-02&untilTimePeriod=2023-02",
+              "protocol": "https",
+              "host": [
+                "ec",
+                "europa",
+                "eu"
+              ],
+              "path": [
+                "eurostat",
+                "api",
+                "dissemination",
+                "statistics",
+                "1.0",
+                "data",
+                "une_rt_m"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "JSON",
+                  "description": "Format odpowiedzi. JSON oznacza JSON-stat 2.0."
+                },
+                {
+                  "key": "lang",
+                  "value": "EN",
+                  "description": "Język etykiet (EN)."
+                },
+                {
+                  "key": "s_adj",
+                  "value": "SA",
+                  "description": "SA = dane wyrównane sezonowo."
+                },
+                {
+                  "key": "age",
+                  "value": "TOTAL",
+                  "description": "TOTAL = wszystkie grupy wieku (15-74 lata)."
+                },
+                {
+                  "key": "sex",
+                  "value": "T",
+                  "description": "T = ogółem."
+                },
+                {
+                  "key": "unit",
+                  "value": "PC_ACT",
+                  "description": "PC_ACT = procent ludności aktywnej zawodowo."
+                },
+                {
+                  "key": "geo",
+                  "value": "PL",
+                  "description": "Kod obszaru: PL = Polska, EA21 = strefa euro (21 państw, od 2026). Parametr można powtarzać."
+                },
+                {
+                  "key": "sinceTimePeriod",
+                  "value": "2023-02",
+                  "description": "Pierwszy okres w formacie RRRR-MM."
+                },
+                {
+                  "key": "untilTimePeriod",
+                  "value": "2023-02",
+                  "description": "Ostatni okres w formacie RRRR-MM."
+                }
+              ]
+            },
+            "description": "Druga wspólna obserwacja arkusza i API. W arkuszu wiersz `2023-02,Stopa bezrobocia,2.7,%`."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "body": "{\n \"version\": \"2.0\",\n \"class\": \"dataset\",\n \"label\": \"Unemployment by sex and age - monthly data\",\n \"source\": \"ESTAT\",\n \"updated\": \"2026-12-02T11:00:00+0100\",\n \"value\": {\n  \"0\": 2.7\n },\n \"id\": [\n  \"freq\",\n  \"s_adj\",\n  \"age\",\n  \"unit\",\n  \"sex\",\n  \"geo\",\n  \"time\"\n ],\n \"size\": [\n  1,\n  1,\n  1,\n  1,\n  1,\n  1,\n  1\n ],\n \"dimension\": {\n  \"freq\": {\n   \"label\": \"Time frequency\",\n   \"category\": {\n    \"index\": {\n     \"M\": 0\n    },\n    \"label\": {\n     \"M\": \"Monthly\"\n    }\n   }\n  },\n  \"s_adj\": {\n   \"label\": \"Seasonal adjustment\",\n   \"category\": {\n    \"index\": {\n     \"SA\": 0\n    },\n    \"label\": {\n     \"SA\": \"Seasonally adjusted data, not calendar adjusted data\"\n    }\n   }\n  },\n  \"age\": {\n   \"label\": \"Age class\",\n   \"category\": {\n    \"index\": {\n     \"TOTAL\": 0\n    },\n    \"label\": {\n     \"TOTAL\": \"Total\"\n    }\n   }\n  },\n  \"unit\": {\n   \"label\": \"Unit of measure\",\n   \"category\": {\n    \"index\": {\n     \"PC_ACT\": 0\n    },\n    \"label\": {\n     \"PC_ACT\": \"Percentage of population in the labour force\"\n    }\n   }\n  },\n  \"sex\": {\n   \"label\": \"Sex\",\n   \"category\": {\n    \"index\": {\n     \"T\": 0\n    },\n    \"label\": {\n     \"T\": \"Total\"\n    }\n   }\n  },\n  \"geo\": {\n   \"label\": \"Geopolitical entity (reporting)\",\n   \"category\": {\n    \"index\": {\n     \"PL\": 0\n    },\n    \"label\": {\n     \"PL\": \"Poland\"\n    }\n   }\n  },\n  \"time\": {\n   \"label\": \"Time\",\n   \"category\": {\n    \"index\": {\n     \"2023-02\": 0\n    },\n    \"label\": {\n     \"2023-02\": \"2023-02\"\n    }\n   }\n  }\n }\n}"
+        }
+      ]
     },
     {
       "name": "5. Przypadek błędu: nieistniejący zbiór",
@@ -718,7 +894,65 @@
           }
         }
       ],
-      "response": []
+      "response": [
+        {
+          "name": "Przykładowa odpowiedź 404",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nie_ma_takiego_zbioru?format=JSON&geo=PL",
+              "protocol": "https",
+              "host": [
+                "ec",
+                "europa",
+                "eu"
+              ],
+              "path": [
+                "eurostat",
+                "api",
+                "dissemination",
+                "statistics",
+                "1.0",
+                "data",
+                "nie_ma_takiego_zbioru"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "JSON",
+                  "description": "Format odpowiedzi. JSON oznacza JSON-stat 2.0."
+                },
+                {
+                  "key": "geo",
+                  "value": "PL",
+                  "description": "Kod obszaru: PL = Polska, EA21 = strefa euro (21 państw, od 2026). Parametr można powtarzać."
+                }
+              ]
+            },
+            "description": "Dokumentuje zachowanie API przy błędnym kodzie zbioru. API zwraca status 404 i obiekt `error` z polami `status`, `id` i `label`. Dashboard w takiej sytuacji pokazuje komunikat o błędzie i przycisk ponowienia."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "body": "{\n \"error\": [\n  {\n   \"status\": 404,\n   \"id\": 100,\n   \"label\": \"ERR_NOT_FOUND_4: NIE_MA_TAKIEGO_ZBIORU (DATA_FLOW:ALL,1.0) is not available for dissemination.\"\n  }\n ]\n}"
+        }
+      ]
     }
   ]
 }

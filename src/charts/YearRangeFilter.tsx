@@ -6,6 +6,8 @@ interface YearRangeFilterProps {
   years: number[];
   range: YearRange;
   onChange: (nextRange: YearRange) => void;
+  /** Zakres domyslny (przycisk resetu). Gdy brak, uzywany jest pelny zakres lat z listy. */
+  defaultRange?: YearRange;
   allIndicators: string[];
   selectedIndicators: string[];
   onIndicatorChange: (slotIndex: number, indicator: string) => void;
@@ -15,6 +17,7 @@ export function YearRangeFilter({
   years,
   range,
   onChange,
+  defaultRange,
   allIndicators,
   selectedIndicators,
   onIndicatorChange,
@@ -27,7 +30,8 @@ export function YearRangeFilter({
   const maxYear = years[years.length - 1];
   const span = maxYear - minYear;
   const hasMultipleYears = years.length > 1 && span > 0;
-  const isFiltered = range.fromYear !== minYear || range.toYear !== maxYear;
+  const resetRange = defaultRange ?? { fromYear: minYear, toYear: maxYear };
+  const isFiltered = range.fromYear !== resetRange.fromYear || range.toYear !== resetRange.toYear;
 
   const startPct = hasMultipleYears ? ((range.fromYear - minYear) / span) * 100 : 0;
   const endPct = hasMultipleYears ? ((range.toYear - minYear) / span) * 100 : 100;
@@ -52,7 +56,7 @@ export function YearRangeFilter({
   };
 
   const handleReset = () => {
-    onChange({ fromYear: minYear, toYear: maxYear });
+    onChange(resetRange);
   };
 
   const showIndicatorPickers = allIndicators.length > 2;

@@ -41,8 +41,9 @@ export function EurostatDashboardView({
           Brak danych w wybranym zakresie ({rangeText})
         </h2>
         <p className="mx-auto mt-1.5 max-w-md text-sm text-[#4B5563]">
-          W wybranym przedziale lat brak dostępnych obserwacji dla inflacji HICP oraz stopy
-          bezrobocia. Zmień filtr lat lub przywróć pełny zakres danych.
+          Dashboard pobiera z API Eurostatu dane od stycznia 2004 r. (wejście Polski do UE), więc dla
+          wybranych lat nie ma obserwacji inflacji HICP ani stopy bezrobocia. Zmień filtr lat lub
+          przywróć pełny zakres danych.
         </p>
         <button
           type="button"

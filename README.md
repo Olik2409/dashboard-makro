@@ -6,7 +6,7 @@ Projekt zaliczeniowy z przedmiotu Computer Science (Akademia Leona Koźmińskieg
 
 - **Działająca strona:** https://olik2409.github.io/dashboard-makro/
 - **Strona testowa dostępu do API:** https://olik2409.github.io/dashboard-makro/test-api.html
-- **Autor:** Oliwier Kochanowicz
+- **Autorzy:** Oliwier Kochanowicz (54819), Emilia Skowrońska (54831), Roksana Skowrońska
 
 ## Pytanie badawcze
 
@@ -20,7 +20,7 @@ Wynik zależy od okresu, co jest główną obserwacją projektu:
 | 2004-2019 | r = +0,22 (n = 192) | brak krzywej Phillipsa |
 | 2021-2023 | r = -0,70 (n = 36) | silna zależność ujemna w okresie szoku inflacyjnego |
 
-Wartości pochodzą z danych Eurostatu pobranych 10.12.2026 i mogą się zmienić po rewizji danych.
+Wartości pochodzą z danych Eurostatu pobranych 16.12.2026 i mogą się zmienić po publikacji nowego miesiąca lub rewizji danych.
 
 ## Co pokazuje dashboard
 
@@ -31,7 +31,7 @@ Wartości pochodzą z danych Eurostatu pobranych 10.12.2026 i mogą się zmieni�
 5. Wykres wskaźnika nędzy (inflacja + bezrobocie): Polska i strefa euro.
 6. Wspólny filtr okresu, który przelicza wszystkie wykresy, miary i interpretację.
 7. Sekcję „Sprawdź obliczenie” ze wzorami i podstawionymi liczbami.
-8. Osobne komunikaty dla ładowania, pustego zakresu i błędu API (z przyciskiem „Spróbuj ponownie”).
+8. Osobne komunikaty dla ładowania, pustego zakresu (lata 2000-2003, sprzed początku pobieranych danych) i błędu API (z przyciskiem „Spróbuj ponownie”).
 9. Tryb zapasowy „Wczytaj własny plik” (CSV, XLS, XLSX), czyli prototyp z Zadania 1.
 
 ## Źródła danych
@@ -54,7 +54,7 @@ https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?for
 
 Uwaga metodologiczna: stopa bezrobocia Eurostatu (definicja BAEL) jest niższa niż stopa bezrobocia rejestrowanego GUS. To inna definicja, a nie błąd danych.
 
-Plik `dane/dane_polska.csv` zawiera te same dwie serie dla Polski (pobrane z Eurostatu 10.12.2026) w formacie prototypu: `data, wskaznik, wartosc, jednostka`. Plik `dane/proba.csv` to fikcyjna próbka z instrukcji.
+Plik `dane/dane_polska.csv` zawiera te same dwie serie dla Polski (pobrane z Eurostatu 10.12.2026, zgodność z API sprawdzona ponownie 16.12.2026) w formacie prototypu: `data, wskaznik, wartosc, jednostka`. Plik `dane/proba.csv` to fikcyjna próbka z instrukcji.
 
 ## Obliczenia po stronie klienta
 
@@ -66,7 +66,7 @@ Wszystkie miary liczy przeglądarka w module `src/calc/indicators.ts` (czyste fu
 | Wskaźnik nędzy | inflacja(t) + bezrobocie(t) | PL 2026-10: 3,7 + 3,6 = 7,3 pkt |
 | Korelacja Pearsona | r = Σ(xᵢ − x̄)(yᵢ − ȳ) / √(Σ(xᵢ − x̄)² · Σ(yᵢ − ȳ)²) | 2004-2026: −1299,44 / 4258,26 = −0,31 |
 
-Stopy procentowe porównuję w punktach procentowych, a nie w procentach, bo obie serie są już wyrażone w %.
+Stopy porównujemy w punktach procentowych, a nie w procentach, bo obie serie są już wyrażone w %.
 
 ## Kluczowy fragment kodu
 
@@ -78,7 +78,7 @@ indeks = pozycja_geo × liczba_okresów + pozycja_okresu
 
 Brak klucza w słowniku oznacza brak danych i zostaje brakiem (`null`), a nie zerem.
 
-Jak sprawdziłem poprawność:
+Jak sprawdziliśmy poprawność:
 
 1. Test w Postmanie (żądania 3 i 4): pojedyncza obserwacja z API dla lutego 2023 r. równa się wartości z arkusza (inflacja 17,2%, bezrobocie 2,7%).
 2. Te same wartości widać na wdrożonej stronie w zakładce „Tabela danych”.
@@ -104,7 +104,12 @@ Publikacja: GitHub Pages serwuje folder `docs/` z gałęzi `main`. Po zmianie ko
 1. Otwórz stronę. Dane pobierają się z API (widać stan ładowania, potem wykresy).
 2. Ustaw filtr na 2021-2023. Korelacja zmienia się z −0,31 na −0,70, zmienia się też interpretacja i sekcja „Sprawdź obliczenie”.
 3. Ustaw filtr na 2004-2019. Korelacja jest dodatnia (+0,22), więc krzywa Phillipsa w tym okresie nie działa.
-4. W sekcji „Sprawdź obliczenie” pokaż zmianę r/r inflacji i porównaj z ręcznym obliczeniem.
+4. Kliknij „Resetuj zakres”. W sekcji „Sprawdź obliczenie” pokaż zmianę r/r inflacji i porównaj z ręcznym obliczeniem.
+
+**Pusty zakres**
+
+1. Ustaw filtr na 2000-2003 (najpierw „Do”: 2003, potem „Od”: 2000).
+2. Zamiast wykresów pojawia się komunikat „Brak danych w wybranym zakresie” z przyciskiem „Przywróć pełny zakres”. Dashboard pobiera dane od stycznia 2004 r.
 
 **Przypadek błędu**
 
@@ -118,7 +123,8 @@ Publikacja: GitHub Pages serwuje folder `docs/` z gałęzi `main`. Po zmianie ko
 1. Kliknij „Wczytaj własny plik” i wskaż `dane/proba.csv`.
 2. Dla 2025 r. inflacja wynosi 4%, bezrobocie 5%. Dla bezrobocia w 2024 r. brakuje punktu.
 3. Po ustawieniu zakresu 2024-2025 rok 2023 znika.
-4. Plik bez kolumny `jednostka` daje komunikat „Brak wymaganej kolumny: jednostka”.
+4. Po zmianie jednej wartości w pliku i ponownym wczytaniu wykres się zmienia.
+5. Plik bez kolumny `jednostka` daje komunikat „Brak wymaganej kolumny: jednostka”.
 
 ## Struktura repozytorium
 
@@ -137,7 +143,7 @@ docs/                      zbudowana strona serwowana przez GitHub Pages
 
 ## Kolekcja Postmana
 
-Plik `postman/Dashboard_makro_Eurostat.postman_collection.json`. Zawiera 5 żądań z opisami parametrów i pól odpowiedzi oraz 23 testy: status HTTP, nagłówek CORS, struktura JSON-stat, typ i zakres wartości, zgodność z arkuszem oraz zachowanie przy błędnym zapytaniu (404).
+Plik `postman/Dashboard_makro_Eurostat.postman_collection.json`. Zawiera 5 żądań z opisami parametrów i pól odpowiedzi, zapisane przykładowe odpowiedzi oraz 23 testy: status HTTP, nagłówek CORS, struktura JSON-stat, typ i zakres wartości, zgodność z arkuszem oraz zachowanie przy błędnym zapytaniu (404).
 
 Uruchomienie: Postman > Import > wskaż plik > Run collection.
 
@@ -148,4 +154,4 @@ Uruchomienie: Postman > Import > wskaż plik > Run collection.
 3. Integracja z API wykonana w tym samym projekcie Google AI Studio z promptu integracyjnego (drugi commit).
 4. Poprawki, testy jednostkowe i publikacja na GitHub Pages.
 
-Przy projektowaniu i kodowaniu korzystałem z narzędzi AI (Google AI Studio, Claude), zgodnie z zasadami projektu. Repozytorium nie zawiera żadnych kluczy ani haseł, bo API Eurostatu ich nie wymaga.
+Przy projektowaniu i kodowaniu korzystaliśmy z narzędzi AI (Google AI Studio, Claude), zgodnie z zasadami projektu. Repozytorium nie zawiera żadnych kluczy ani haseł, bo API Eurostatu ich nie wymaga.

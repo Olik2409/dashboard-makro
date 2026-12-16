@@ -54,6 +54,19 @@ function formatGranularityLabel(granularity: ImportedDataset['granularity']): st
   return 'daty roczne i miesięczne';
 }
 
+/**
+ * Pierwszy rok dostepny w filtrze. Dane z API zaczynaja sie w 2004 r. (wejscie Polski do UE),
+ * wiec wybor lat 2000-2003 daje pusty zakres i osobny komunikat zamiast pustych wykresow.
+ */
+const FILTER_FIRST_YEAR = 2000;
+
+function buildFilterYears(dataYears: number[]): number[] {
+  if (dataYears.length === 0) return dataYears;
+  const earlier: number[] = [];
+  for (let year = FILTER_FIRST_YEAR; year < dataYears[0]; year += 1) earlier.push(year);
+  return [...earlier, ...dataYears];
+}
+
 export function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const dragDepthRef = useRef(0);
@@ -363,9 +376,10 @@ export function App() {
             {eurostatDataset && eurostatMeta && (
               <>
                 <YearRangeFilter
-                  years={eurostatDataset.years}
+                  years={buildFilterYears(eurostatDataset.years)}
                   range={eurostatYearRange}
                   onChange={setEurostatYearRange}
+                  defaultRange={getFullYearRange(eurostatDataset.years)}
                   allIndicators={[]}
                   selectedIndicators={[]}
                   onIndicatorChange={() => {}}
@@ -533,6 +547,10 @@ export function App() {
             une_rt_m) bez klucza API.
           </span>
           <span>Pliki lokalne odczytywane są wyłącznie w przeglądarce.</span>
+          <span className="basis-full">
+            Projekt zaliczeniowy z Computer Science, Akademia Leona Koźmińskiego. Autorzy: Oliwier
+            Kochanowicz, Emilia Skowrońska, Roksana Skowrońska.
+          </span>
         </div>
       </footer>
 
